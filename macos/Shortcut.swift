@@ -16,6 +16,10 @@ final class Shortcut {
     installed = result == noErr
 
   }
+  func unregister() {
+    if let hotkey { UnregisterEventHotKey(hotkey) }
+    hotkey = nil
+  }
   func register() {
     if installed && hotkey == nil {
       let code = RegisterEventHotKey(

@@ -14,6 +14,7 @@ let clock = { ProcessInfo.processInfo.systemUptime }
 final class Controller: NSObject, NSApplicationDelegate {
   let bar = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
   let menu = NSMenu()
+  lazy var settingsWindow = makeSettingsWindow()
   private lazy var microphonePanel = FloatingMicrophone(target: self, action: #selector(toggle))
   var state = State.loading {
     didSet { microphonePanel.update(state) }

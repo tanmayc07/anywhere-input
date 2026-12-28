@@ -38,6 +38,7 @@ final class FloatingMicrophone: NSPanel {
 
 private final class MicrophoneButton: NSButton {
   var recording = false
+  override var isFlipped: Bool { false }
   override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
   override func draw(_ dirtyRect: NSRect) {
