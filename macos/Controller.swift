@@ -14,7 +14,10 @@ let clock = { ProcessInfo.processInfo.systemUptime }
 final class Controller: NSObject, NSApplicationDelegate {
   let bar = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
   let menu = NSMenu()
-  var state = State.loading
+  private lazy var microphonePanel = FloatingMicrophone(target: self, action: #selector(toggle))
+  var state = State.loading {
+    didSet { microphonePanel.update(state) }
+  }
   var detail = "Control–Option–Space"
   var backend = "Loading"
   var last = ""
@@ -30,6 +33,7 @@ final class Controller: NSObject, NSApplicationDelegate {
     bar.menu = menu
     menu.autoenablesItems = false
     retry()
+    microphonePanel.orderFrontRegardless()
   }
   @objc func retry() {
     guard state.canStart else { return }

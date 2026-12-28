@@ -8,6 +8,8 @@ dist/anywhere-input.app/Contents/MacOS/anywhere-input --check
 
 The ignored tests require the existing model. They check recording IDs across the C interface after cancellation, an accelerated idle timeout, queued partial audio, cancellation and paced 10- and 30-second tones. The bundle check uses a private pasteboard. The pause threshold is four consecutive 100 ms chunks below 0.005 RMS after 20 seconds of audio. Continuous spans end at 25 seconds.
 
+Drag the floating microphone without starting capture. Check it across Spaces and full-screen windows. Start by click and stop by shortcut, then reverse. Verify the glow ends on stop or cancel and the text field retains focus.
+
 For live checks use disposable fields in TextEdit and a browser. Dictate for 10 and 30 seconds, verify insertion once without submission, note menu timing, and check the previous clipboard. Repeat while switching fields immediately after stop and verify manual recovery. Deny microphone access, then re-enable it. Disconnect an external default input during recording and check for an interruption error. Use `vmmap -summary $(pgrep -x anywhere-input)` during and after a session to compare process footprints.
 
 ## Local validation on the M2

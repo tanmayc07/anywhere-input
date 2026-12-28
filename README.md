@@ -41,8 +41,10 @@ open --env "ANYWHERE_INPUT_MODEL=$HOME/Models/your-model.gguf" dist/anywhere-inp
 
 ## Dictate
 
-1. Focus a text field and press **Control–Option–Space**. Allow microphone access when prompted. Speak when the menu bar shows **Recording**.
-2. Press the shortcut again to finish, or choose **Cancel recording** to discard. Recordings stop automatically after five minutes.
+The floating microphone starts near the bottom-right corner. Drag it to move it. A red glow and stop symbol mean recording is active. The glow disappears when recording stops.
+
+1. Focus a text field and click the microphone or press **Control–Option–Space**. Allow microphone access when prompted. Speak when the menu bar shows **Recording**.
+2. Click the stop symbol or press the shortcut again to finish, or choose **Cancel recording** to discard. Recordings stop automatically after five minutes.
 3. Keep the field focused until pasting finishes. If you see **Copy needed**, choose **Copy last transcript** and paste manually.
 
 The app transcribes while you speak using its own build of `transcribe-cpp` 0.6.0. It tries Metal first, falls back to CPU on initialization failure, and unloads the model after 15 idle minutes. You can start recording while it reloads.
