@@ -67,3 +67,7 @@ See [Testing](TESTING.md) for checks, measurements, and known validation gaps.
 | Local inference | [engine.rs](src/engine.rs) owns the worker and cancellation. [model.rs](src/model.rs) selects the model and initializes the backend. |
 | Transcript processing | [streaming.rs](src/streaming.rs) feeds chunks and finalizes spans. [cleanup.rs](src/cleanup.rs) filters fillers. |
 | Verification | Rust tests live beside each module. [Checks.swift](tests/Checks.swift) runs with `--check`. See the [security spec](SECURITY_SPEC.md) for pending work. |
+
+## License
+
+[MIT](LICENSE). Speech models are distributed separately under their own licenses.
